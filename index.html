@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>CareerKit — Portfolio & Practice</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header>
+		<div class="logo">CareerKit</div>
+		<nav>
+			<a href="#portfolio">Portfolio</a> • <a href="#practice">Practice</a>
+		</nav>
+		<!-- Authentication removed (no client-side sign-in) -->
+	</header>
+
+	<main class="container">
+		<section class="hero">
+			<div class="left">
+				<h1>Build a portfolio and practice interview questions</h1>
+				<p>Create a sharable portfolio quickly and practice with a varied question bank.</p>
+			</div>
+		</section>
+
+		<div class="grid">
+			<div>
+				<section id="portfolio" class="panel">
+					<h2>Portfolio Generator</h2>
+					<div class="form-group">
+						<label for="fullName">Full name</label>
+						<input id="fullName" placeholder="Jane Developer">
+					</div>
+					<div class="form-group" style="display:flex;gap:8px">
+						<div style="flex:1">
+							<label for="email">Email</label>
+							<input id="email" placeholder="jane@example.com">
+						</div>
+						<div style="flex:1">
+							<label for="location">Location</label>
+							<input id="location" placeholder="City, Country">
+						</div>
+					</div>
+					<div class="form-group" style="display:flex;gap:8px">
+						<div style="flex:1">
+							<label for="website">Website</label>
+							<input id="website" placeholder="https://your.site">
+						</div>
+						<div style="flex:1">
+							<label for="linkedin">LinkedIn</label>
+							<input id="linkedin" placeholder="linkedin.com/in/you">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="title">Title</label>
+						<input id="title" placeholder="Frontend Engineer">
+					</div>
+					<div class="form-group">
+						<label for="bio">Bio</label>
+						<textarea id="bio" rows="3" placeholder="Short bio..."></textarea>
+					</div>
+
+					<div class="form-group">
+						<label>Projects</label>
+						<div id="projectsList" class="projects-list"></div>
+						<button id="addProjectBtn">Add project</button>
+					</div>
+
+					<div class="form-group">
+						<label>Skills</label>
+						<div style="display:flex;gap:8px"><input id="skillInput" placeholder="Add skill (e.g., JavaScript)"><button id="addSkillBtn">Add</button></div>
+						<div id="skillsList" class="skills-list" style="margin-top:8px"></div>
+					</div>
+
+					<div class="form-group">
+						<label>Experience / Resume</label>
+						<div id="resumeList"></div>
+						<button id="addExperienceBtn">Add experience</button>
+					</div>
+
+					<div class="form-group">
+						<label>Template</label>
+						<div class="templates">
+							<div class="template-card active" data-template="classic">Classic</div>
+							<div class="template-card" data-template="modern">Modern</div>
+						</div>
+					</div>
+
+					<div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+						<button id="exportHtmlBtn">Download HTML</button>
+						<button id="printBtn">Print / Save PDF</button>
+						<button id="saveLocalBtn">Save Locally</button>
+						<button id="shareBtn">Generate Share Link</button>
+					</div>
+
+                    
+
+				</section>
+
+				<section id="practice" class="panel">
+					<h2>Practice Questions</h2>
+					<div style="display:flex;gap:8px;margin-bottom:8px">
+						<select id="topicFilter"><option value="">All topics</option></select>
+						<select id="difficultyFilter"><option value="">All difficulty</option><option>easy</option><option>medium</option><option>hard</option></select>
+						<input id="search" placeholder="Search questions" style="flex:1">
+					</div>
+					<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+						<button id="startTimedBtn">Start Timed Session</button>
+						<div class="meta">Session time: <span id="sessionTimer" class="timer">00:00</span></div>
+						<div style="margin-left:auto" class="meta">Progress: <span id="progressCount">0</span></div>
+					</div>
+					<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+						<button id="downloadQuestionsBtn">Download questions (JSON)</button>
+						<div class="meta">Questions available: <span id="questionsCount">—</span></div>
+					</div>
+					<div class="panel" style="margin-top:12px;padding:12px">
+						<h3>Daily Progress</h3>
+						<div style="display:flex;gap:12px;align-items:center">
+							<div class="meta">Today (<span id="todayDate">—</span>): <strong id="todayCount">0</strong> practiced</div>
+							<button id="exportProgressBtn">Export Progress</button>
+							<button id="syncProgressBtn">Sync Progress</button>
+							<div style="margin-left:auto" class="meta">7-day total: <strong id="sevenDayCount">0</strong></div>
+						</div>
+						<div style="margin-top:8px;font-size:13px;color:var(--muted)" id="progressHistory">Recent: —</div>
+					</div>
+					<div id="questions" class="questions"></div>
+				</section>
+			</div>
+
+			<aside>
+				<div class="panel preview">
+					<h3>Live Preview</h3>
+					<div style="margin-bottom:8px">
+						<small class="meta">Selected template: <span id="currentTemplate">classic</span></small>
+					</div>
+					<div id="previewContent">Fill fields and add projects to see a preview.</div>
+				</div>
+				<div class="panel" style="margin-top:12px">
+					<h3>Quick Tips</h3>
+					<ul>
+						<li>Export your portfolio as HTML or PDF.</li>
+						<li>Filter questions by topic and difficulty.</li>
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</main>
+
+	<script src="app.js"></script>
+	<!-- Authentication removed: this site does not provide client-side sign-in. -->
+</body>
+</html>
